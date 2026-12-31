@@ -3,273 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refercery Code — one-click OpenCode plugin installer for Windows</title>
-<meta name="description" content="Refercery Code is a native Windows app that installs and auto-updates the Refercery plugin for OpenCode, with no-limit WARP recovery, shader backgrounds, and a global token ranking.">
-<meta name="theme-color" content="#070709">
-<meta property="og:title" content="Refercery Code — make OpenCode yours">
-<meta property="og:description" content="One-click plugin install, verified auto-updates, no-limit recovery, and a global token ranking. Windows 10 / 11.">
+<title>Refercery Code: the one-click Refercery installer for OpenCode</title>
+<meta name="description" content="A small Windows app that installs the Refercery plugin for OpenCode and keeps it current. 43 title fonts, 12 wallpapers, 8 background effects, 5 cursor trails.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="Refercery Code: make OpenCode yours">
+<meta property="og:description" content="One click installs the Refercery plugin for OpenCode. Every bundle is SHA-256 checked. Windows 10 and 11, x64.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/app-install.png">
-<link rel="icon" href="assets/logo.png">
+<meta property="og:url" content="https://reqqofficeel-collab.github.io/refercery/">
+<meta property="og:image" content="https://reqqofficeel-collab.github.io/refercery/assets/app-install.png">
+<meta property="og:image:alt" content="The Install tab of Refercery Code">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="glow"></div>
-<div class="grain"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-<header id="top">
-  <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="assets/logo.png" alt="Refercery logo">
-      <span>Refercery <em>Code</em></span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
+<header class="nav" id="top">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="30" height="30"><span>Refercery Code</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" aria-label="Primary">
+      <a href="#customise">Customise</a>
+      <a href="#app">The app</a>
       <a href="#how">How it works</a>
+      <a href="#before">Before you install</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      Download
-    </a>
+    <a class="btn btn-light btn-sm" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">Download</a>
   </div>
 </header>
 
-<main>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
+<main id="main">
+  <section class="hero wrap">
+    <h1>Make OpenCode yours.</h1>
+    <div class="hero-row">
+      <p class="lead">Refercery Code is a small Windows app. One click installs the Refercery plugin for OpenCode, and every launch keeps it current. The plugin changes the title, cursor, wallpaper and background.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">Download for Windows</a>
+        <a class="btn btn-line" href="#before">What it changes on your PC</a>
+        <p class="meta mono"><span>Plugin <span data-version>v1.0.3</span></span><span>14.8 MB</span><span>Windows x64</span><span>Free</span></p>
+      </div>
+    </div>
+    <figure class="window">
+      <img src="assets/app-install.png" width="1144" height="741" alt="The Install tab: plugin v1.0.3 installed and up to date, with an activity log showing the feed check and OpenCode launch.">
+    </figure>
+  </section>
+
+  <div class="ticker mono" aria-hidden="true"><div class="ticker-track">
+    <span>Pixel</span><span>Blackletter</span><span>Neon tube</span><span>Seven segment</span><span>Aurora</span><span>Monsoon</span><span>Falling leaves</span><span>Circuit</span><span>Embers</span><span>Old Style serif</span><span>Sakura</span><span>Matrix</span><span>Origami</span><span>Bubbles</span>
+    <span>Pixel</span><span>Blackletter</span><span>Neon tube</span><span>Seven segment</span><span>Aurora</span><span>Monsoon</span><span>Falling leaves</span><span>Circuit</span><span>Embers</span><span>Old Style serif</span><span>Sakura</span><span>Matrix</span><span>Origami</span><span>Bubbles</span>
+  </div></div>
+
+  <section class="wrap" id="customise">
+    <div class="head reveal">
+      <p class="kicker mono">Customise</p>
+      <h2>Four things to change. Hundreds of ways to do it.</h2>
+    </div>
+
+    <dl class="stats reveal">
+      <div><dt>Title fonts</dt><dd>43</dd></div>
+      <div><dt>Colour styles</dt><dd>12</dd></div>
+      <div><dt>Wallpapers</dt><dd>12</dd></div>
+      <div><dt>Background effects</dt><dd>8</dd></div>
+      <div><dt>Cursor trails</dt><dd>5</dd></div>
+    </dl>
+
+    <div class="grid">
+      <article class="cell wide reveal">
+        <canvas id="word" role="img" aria-label="The Refercery pixel wordmark with a white wave moving across it"></canvas>
+        <div class="cell-text"><h3>Title</h3><p>Your own text above the composer, up to 22 characters. Set the font, size, spacing, slant, outline and glow. This is the default pixel lettering. Move your cursor through it.</p></div>
+      </article>
+
+      <article class="cell reveal">
+        <h3>Background effects</h3>
+        <p>Pick one. It runs on this page, in greyscale. In OpenCode you also set colour, speed, density and intensity.</p>
+        <div class="chips" role="group" aria-label="Try a background effect on this page">
+          <button type="button" data-fx="grid" aria-pressed="true">Site default</button>
+          <button type="button" data-fx="snow" aria-pressed="false">Snow</button>
+          <button type="button" data-fx="rain" aria-pressed="false">Rain</button>
+          <button type="button" data-fx="embers" aria-pressed="false">Embers</button>
+          <button type="button" data-fx="stars" aria-pressed="false">Stars</button>
+          <button type="button" data-fx="matrix" aria-pressed="false">Matrix</button>
+        </div>
+        <p class="small">Also in the plugin: Monsoon, Falling leaves, Japanese glyphs.</p>
+      </article>
+
+      <article class="cell reveal">
+        <h3>Wallpaper</h3>
+        <p>Twelve generated presets, or your own image from a file or URL. Blur, tint, grain, zoom and vignette are sliders.</p>
+        <p class="names mono">Aurora, Ember, Tide, Violet, Forest, Sunset, Neon, Galaxy, Sakura, Lava, Arctic, Cyber</p>
+      </article>
+
+      <article class="cell reveal">
+        <h3>Cursor</h3>
+        <p>A soft glow that follows the pointer, plus a particle trail. Size, colour, lifetime and density are yours to set.</p>
+        <p class="names mono">Snow, Embers, Sparks, Stars, Bubbles</p>
+      </article>
+
+      <article class="cell reveal">
+        <h3>Performance</h3>
+        <p>Three presets decide how much of the machine the effects may use. Memory saver caps the image cache and the particle count.</p>
+        <p class="names mono">Eco, Balanced, Full quality</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="app">
+    <div class="head reveal">
+      <p class="kicker mono">The app</p>
+      <h2>One window. No wizard.</h2>
+      <p>Select a screenshot to enlarge it.</p>
+    </div>
+    <div class="shots">
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-install.png" width="1144" height="741" loading="lazy" alt="Install tab with edition, installed version, feed, action buttons and activity log."></button><figcaption><span class="mono">01</span><b>Install</b> Downloads the bundle, checks it, installs it and opens OpenCode.</figcaption></figure>
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-updates.png" width="1144" height="741" loading="lazy" alt="Updates tab showing the active feed and the latest release with size, publish time and SHA-256."></button><figcaption><span class="mono">02</span><b>Updates</b> Shows the feed, the latest version, its size and its SHA-256.</figcaption></figure>
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-plugin.png" width="1144" height="741" loading="lazy" alt="Plugin tab listing the five installed files, install path and an Uninstall button."></button><figcaption><span class="mono">03</span><b>Plugin</b> Lists every installed file. Rescan, open the folder or uninstall.</figcaption></figure>
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-ranking.png" width="1144" height="741" loading="lazy" alt="Ranking tab with a username field, period buttons and an empty top 100 table."></button><figcaption><span class="mono">05</span><b>Ranking</b> Top 100 by tokens for lifetime, month, week and day. Optional.</figcaption></figure>
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-settings.png" width="1144" height="741" loading="lazy" alt="Settings tab with four behaviour switches, the feed source and file paths."></button><figcaption><span class="mono">06</span><b>Settings</b> Switches for update checks, auto-install, launch and the trust prompt.</figcaption></figure>
+      <figure class="reveal"><button type="button" class="shot"><img src="assets/app-about.png" width="1144" height="741" loading="lazy" alt="About tab with app version, edition and plugin ID."></button><figcaption><span class="mono">07</span><b>About</b> App version, edition and plugin ID.</figcaption></figure>
+    </div>
+    <p class="note reveal">Tab 04, No-limit, is not pictured. It changes network settings, so it is covered in <a href="#before">Before you install</a>.</p>
+  </section>
+
+  <section class="wrap" id="how">
+    <div class="head reveal">
+      <p class="kicker mono">How it works</p>
+      <h2>Three steps.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><h3>Download one file</h3><p><code>refercery_code.exe</code> is portable. Nothing to unpack and no account to create.</p></li>
+      <li class="reveal"><h3>Run it</h3><p>It reads the public feed, downloads the plugin bundle and compares its SHA-256 with the manifest. A mismatch stops the install.</p></li>
+      <li class="reveal"><h3>OpenCode opens</h3><p>The plugin is in place. Choose <b>customize</b> in the sidebar to change how it looks.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="before">
+    <div class="head reveal">
+      <p class="kicker mono">Before you install</p>
+      <h2>What it changes on your PC.</h2>
+      <p>The first three are on by default. You can turn them off.</p>
+    </div>
+    <dl class="ledger reveal">
+      <div><dt>Trust prompt</dt><dd>OpenCode asks before it enables a plugin. The app clicks Enable for you. To decide yourself, turn off <b>Accept plugin trust prompt</b> in Settings.</dd></div>
+      <div><dt>Network</dt><dd>When a provider reports a usage limit, the No-limit feature can change your public IP address through Cloudflare WARP or another VPN client you select. If you select a different VPN client, it can disconnect the one already running. It also looks up your IP with public services. This may break your provider’s terms and put your account at risk. Turn it off in the No-limit tab.</dd></div>
+      <div><dt>AGENTS.md</dt><dd>The plugin has a Jailbreak switch. If <code>AGENTS.md.bak-jailbreak</code> exists in <code>~/.config/opencode</code>, it replaces your global <code>AGENTS.md</code> with that file. It keeps a backup and restores it when you turn the switch off. A second switch, Auto-continue on refusal, sends a follow-up when a model refuses. Both are in the plugin’s Jailbreak tab.</dd></div>
+      <div><dt>Ranking</dt><dd>Off until you claim a username. After that, your username, a device ID, token totals and top model names go to a shared public board. Prompts and conversations are not sent.</dd></div>
+      <div><dt>Code</dt><dd>The published plugin JavaScript is obfuscated, so you cannot easily read what it does. The SHA-256 check proves the download matches the feed. It does not prove the code is safe.</dd></div>
+      <div><dt>Signature</dt><dd>The exe is not code-signed. Windows SmartScreen may warn you when you first run it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="download">
+    <div class="download reveal">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Windows 10 / 11 · OpenCode plugin installer</div>
-        <h1>Make OpenCode <span class="grad">yours.</span></h1>
-        <p class="lead">Refercery Code is a tiny native Windows app that installs the Refercery plugin in one click, keeps it auto-updated, recovers when usage limits hit, and puts you on the global ranking.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Download for Windows
-          </a>
-          <a class="btn btn-ghost" href="#features">See what's inside</a>
-        </div>
-        <div class="hero-meta">
-          <span>v1.0.3</span>
-          <span>14.8 MB</span>
-          <span>Windows x64</span>
-          <span>Free</span>
+        <h2>Get Refercery Code</h2>
+        <p>One portable file. Free. Windows only.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">Download refercery_code.exe</a>
+          <a class="btn btn-line-dark" href="https://github.com/Reqqofficeel-collab/refercery/releases">All releases</a>
         </div>
       </div>
-      <div class="preview" aria-label="Refercery Code app screenshot">
-        <div class="preview-inner">
-          <img src="assets/app-install.png" alt="Refercery Code install screen" width="1160" height="780">
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="stats reveal">
-        <div class="stat"><b>1 click</b><span>Plugin install + OpenCode launch</span></div>
-        <div class="stat"><b>SHA-256</b><span>Every update verified before install</span></div>
-        <div class="stat"><b>WARP</b><span>Local proxy rotation, auto key reset</span></div>
-        <div class="stat"><b>Top 100</b><span>Global token ranking, every period</span></div>
-      </div>
+      <dl class="specs">
+        <div><dt>Plugin version</dt><dd class="mono" data-version>v1.0.3</dd></div>
+        <div><dt>File size</dt><dd class="mono">14.8 MB</dd></div>
+        <div><dt>System</dt><dd>Windows 10 or 11, x64</dd></div>
+        <div><dt>Runtime</dt><dd>Edge WebView2</dd></div>
+        <div><dt>Requires</dt><dd>OpenCode desktop</dd></div>
+        <div><dt>Update feed</dt><dd><a href="https://github.com/Reqqofficeel-collab/refercery-updates">refercery-updates</a></dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- Features -->
-  <section id="features">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="kicker">Features</div>
-        <h2>Everything you need, none of the setup.</h2>
-        <p>One small exe wraps the whole Refercery plugin experience — install, updates, no-limit recovery, customisation, and leaderboard.</p>
-      </div>
-      <div class="features">
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          </div>
-          <h3>One-click install</h3>
-          <p>Downloads the latest plugin bundle, checks its SHA-256, installs it into OpenCode, launches the app and auto-accepts the trust prompt.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </div>
-          <h3>Automatic updates</h3>
-          <p>The owner publishes a new release; every public build checks the feed on launch, verifies the hash and swaps the plugin in atomically. No reinstall.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>No-limit recovery</h3>
-          <p>Detects provider limit messages and rotates your WARP exit via local proxy mode — 10 attempts, then automatic key reset and 3 more tries. Mullvad and other VPNs stay untouched.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M17 5h2a2 2 0 0 1 0 4h-2"/></svg>
-          </div>
-          <h3>Global ranking</h3>
-          <p>Claim a username once, locked to your device. See the top 100 by tokens — lifetime, month, week or day — plus each player's top model.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1L12 3Z"/></svg>
-          </div>
-          <h3>Make it yours</h3>
-          <p>Animated shader backgrounds, title glow and wave colours, cursor particles — all configurable inside OpenCode's settings panel.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m8 12 2 2 4-4"/></svg>
-          </div>
-          <h3>WARP setup built in</h3>
-          <p>No Cloudflare WARP on the machine? The app offers to download the official installer, installs it silently, and registers the client for you.</p>
-        </div>
-      </div>
+  <section class="wrap" id="faq">
+    <div class="head reveal">
+      <p class="kicker mono">FAQ</p>
+      <h2>Questions.</h2>
     </div>
-  </section>
-
-  <!-- Screenshots -->
-  <section id="screenshots">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="kicker">Screenshots</div>
-        <h2>Clean, dark, straight to the point.</h2>
-        <p>The whole app is one window with seven tabs: Install, Updates, Plugin, No-limit, Ranking, Settings, About.</p>
-      </div>
-      <div class="shots">
-        <figure class="shot reveal">
-          <img src="assets/app-install.png" alt="Install tab showing plugin installed and up to date" width="1160" height="780" loading="lazy">
-          <figcaption><b>01 · Install</b><span>Status, feed, one-click reinstall</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/app-updates.png" alt="Updates tab showing latest release version, size, publish date and SHA-256" width="1160" height="780" loading="lazy">
-          <figcaption><b>02 · Updates</b><span>Feed URL, latest release, hash check</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="kicker">How it works</div>
-        <h2>Three steps. Then forget it exists.</h2>
-        <p>No installer wizard, no terminal, no config files to hand-edit.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="num">01</div>
-          <h3>Download the exe</h3>
-          <p>Grab <code class="inline-code">refercery_code.exe</code> from the releases page. One portable file, about 15 MB.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">02</div>
-          <h3>Run it</h3>
-          <p>It pulls the latest plugin bundle from the official feed, verifies the SHA-256, and drops it into your OpenCode plugin folder.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">03</div>
-          <h3>OpenCode opens</h3>
-          <p>The app launches OpenCode and accepts the plugin trust prompt for you. Future updates install themselves on launch.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download -->
-  <section id="download">
-    <div class="wrap">
-      <div class="download-card reveal">
-        <div>
-          <div class="kicker">Download</div>
-          <h2>Get Refercery Code</h2>
-          <p>Free public build. Auto-updates from the official release feed; no account needed.</p>
-          <div class="hero-actions" style="margin-bottom:0">
-            <a class="btn btn-primary" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              Download refercery_code.exe
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/Reqqofficeel-collab/refercery/releases">All releases</a>
-          </div>
-        </div>
-        <ul class="specs">
-          <li><span>Latest version</span><b>v1.0.3</b></li>
-          <li><span>File size</span><b>14.8 MB</b></li>
-          <li><span>System</span><b>Windows 10 / 11 x64</b></li>
-          <li><span>Runtime</span><b>WebView2 (built into Windows 11)</b></li>
-          <li><span>Requires</span><b>OpenCode desktop</b></li>
-          <li><span>Release feed</span><b><a class="link-arrow" style="font-size:12.5px" href="https://github.com/Reqqofficeel-collab/refercery-updates">refercery-updates ↗</a></b></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="kicker">FAQ</div>
-        <h2>Questions, answered.</h2>
-      </div>
-      <div class="faq">
-        <details class="reveal">
-          <summary>Is it really free?</summary>
-          <p>Yes. Download the public build, run it, and everything works. No sign-up, no license key.</p>
-        </details>
-        <details class="reveal">
-          <summary>Do I need to install anything besides OpenCode?</summary>
-          <p>Just OpenCode desktop. WebView2 is already present on Windows 11 and most Windows 10 machines. If you plan to use the No-limit tab, the app will offer to install Cloudflare WARP for you.</p>
-        </details>
-        <details class="reveal">
-          <summary>How do updates work?</summary>
-          <p>The public build reads a small manifest from the owner-run release feed every time it launches. If a newer plugin version exists, it downloads the bundle, verifies its SHA-256, and installs it automatically.</p>
-        </details>
-        <details class="reveal">
-          <summary>Is my usage data private?</summary>
-          <p>Prompts and conversations never leave your machine. The Ranking tab only reads token counts from your local OpenCode database; if you claim a username, it publishes the token totals, your top model name, and nothing else.</p>
-        </details>
-        <details class="reveal">
-          <summary>Can I change my username later?</summary>
-          <p>No — a claimed username is bound to the device that claimed it, and stays yours. Pick carefully; first claim wins.</p>
-        </details>
-        <details class="reveal">
-          <summary>Does it touch my VPN apps?</summary>
-          <p>No-limit recovery uses Cloudflare WARP in local proxy mode only. Mullvad, NordVPN and other configured VPNs are detected and left alone.</p>
-        </details>
-      </div>
+    <div class="faq reveal">
+      <details><summary>Is it free?</summary><p>Yes. No account and no licence key.</p></details>
+      <details><summary>What do I need first?</summary><p>OpenCode desktop on Windows 10 or 11, x64. The app also uses Edge WebView2, which is part of Windows 11 and present on most Windows 10 machines.</p></details>
+      <details><summary>How do updates work?</summary><p>The app reads a manifest from the public feed each time it opens. If there is a newer plugin, it downloads the bundle, checks the SHA-256 and installs it. You can turn off checking or auto-install in Settings.</p></details>
+      <details><summary>How do I remove it?</summary><p>Open the Plugin tab and select Uninstall. Turn off Jailbreak first if you use it, so your original AGENTS.md is restored. Then delete the exe.</p></details>
+      <details><summary>Can I change my ranking username?</summary><p>No. Each device gets one username, and the first claim wins.</p></details>
+      <details><summary>Is this an official OpenCode product?</summary><p>No. Refercery is a separate, community-made plugin.</p></details>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>Refercery Code · built for OpenCode on Windows</div>
-    <div class="foot-links">
-      <a href="https://github.com/Reqqofficeel-collab/refercery">Website repo</a>
-      <a href="https://github.com/Reqqofficeel-collab/refercery/releases">Releases</a>
-      <a href="https://github.com/Reqqofficeel-collab/refercery-updates">Release feed</a>
-    </div>
-  </div>
+<footer class="wrap">
+  <p>Refercery Code</p>
+  <nav aria-label="Footer">
+    <a href="https://github.com/Reqqofficeel-collab/refercery/releases">Releases</a>
+    <a href="https://github.com/Reqqofficeel-collab/refercery-updates">Update feed</a>
+    <a href="https://github.com/Reqqofficeel-collab/refercery">Website source</a>
+    <a href="#top">Back to top</a>
+  </nav>
 </footer>
 
-<script>
-  const header = document.querySelector('header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
-    }
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-</script>
+<dialog id="viewer" aria-label="Screenshot"><img alt=""><button type="button" class="btn btn-light btn-sm">Close</button></dialog>
+<div id="cursor" aria-hidden="true"><i class="ring"></i><i class="dot"></i></div>
+<script src="site.js" defer></script>
 </body>
 </html>
