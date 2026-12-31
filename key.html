@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get a key: Refercery Code</title>
-<meta name="description" content="Get a timed access key for Refercery Code. 12 hours for 1 checkpoint task, 24 hours for 2, 48 hours for 3.">
+<meta name="description" content="Get a timed access key for Refercery Code. 12 hours for 1 checkpoint, 24 hours for 2, 48 hours for 3.">
 <meta name="theme-color" content="#070707">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,40 +12,35 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .key-main { padding: clamp(48px, 7vw, 96px) 0 110px; }
-  .key-kicker { text-transform: uppercase; letter-spacing: .09em; color: var(--dim); font-family: var(--mono); font-size: 14px; margin-bottom: 14px; }
-  .key-title { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; letter-spacing: -.055em; }
-  .key-lead { color: var(--soft); max-width: 44em; margin-top: 18px; font-size: clamp(1.02rem, 1.4vw, 1.18rem); }
-  .key-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-  .tier { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px 24px; transition: border-color .25s, transform .25s var(--ease); }
-  .tier:hover { border-color: var(--line-strong); }
-  .tier-h { font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
-  .tier-s { color: var(--soft); }
-  .tier-meta { color: var(--dim); font-family: var(--mono); font-size: 13.5px; margin-top: 2px; }
-  .tier .btn { margin-top: 22px; width: 100%; }
-  .tier .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
-  .key-result { display: none; margin-top: 38px; background: #fff; color: #000; border-radius: 20px; padding: clamp(24px, 3.6vw, 44px); }
-  .key-result.on { display: block; }
-  .key-result .kr-kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: #555; }
-  .key-result h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: -.045em; margin-top: 8px; }
-  .key-result p { color: #333; margin-top: 10px; max-width: 46em; }
-  .key-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
-  .key-code { flex: 1 1 320px; font-family: var(--mono); font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 500; letter-spacing: .04em; background: #000; color: #fff; border-radius: 12px; padding: 18px 20px; user-select: all; overflow-wrap: anywhere; }
-  .key-result .btn-dark { border: 1px solid #000; }
-  .key-result .btn-dark:hover { background: #fff; color: #000; }
-  .key-copy-msg { margin-top: 10px; font-size: 14px; color: #444; min-height: 20px; }
-  .key-result .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .key-result .btn-line-dark { border-color: rgba(0,0,0,.35); }
-  .key-how { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: 30px; }
-  .key-how h3 { margin-bottom: 6px; }
-  .key-how p { color: var(--soft); }
-  .key-note { margin-top: 28px; color: var(--dim); font-size: 15px; }
-  .key-page-nav { display: flex; align-items: center; gap: 20px; }
-  .key-page-nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
-  .key-page-nav a:hover { color: #fff; }
-  @media (max-width: 860px) {
-    .key-grid, .key-how { grid-template-columns: 1fr; }
-  }
+  .key-main { padding: clamp(48px, 7vw, 96px) 0 0; }
+  .key-main h1 { font-size: clamp(2.8rem, 7.6vw, 6rem); }
+  .key-lead { color: var(--soft); max-width: 42em; margin-top: 20px; }
+  .key-page-nav { display: flex; align-items: center; gap: 24px; }
+  .key-page-nav a:not(.btn) { color: var(--soft); text-decoration: none; font-size: 15px; }
+  .key-page-nav a:not(.btn):hover { color: #fff; }
+  .key-main > .panel:not(.hero) { margin-top: 44px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 22px; padding: clamp(24px, 4vw, 48px); }
+  .panel h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
+  .panel h2:focus { outline: none; }
+  .panel p { color: var(--soft); margin-top: 12px; max-width: 46em; }
+  .panel [hidden] { display: none; }
+  .options { display: grid; gap: 14px; margin-top: 28px; }
+  .options.three { grid-template-columns: repeat(3, 1fr); }
+  .option { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 24px; border-radius: 15px; border: 1px solid var(--line-strong); background: #0b0b0b; color: #fff; font: inherit; transition: background .2s, color .2s, border-color .2s; }
+  .option b { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+  .option span { color: var(--soft); transition: color .2s; }
+  .option:hover, .option:focus-visible { background: #fff; color: #000; border-color: #fff; }
+  .option:hover span, .option:focus-visible span { color: #333; }
+  .option:disabled { opacity: .5; pointer-events: none; }
+  .bar { display: flex; gap: 8px; margin-top: 28px; }
+  .bar i { flex: 1; height: 8px; border-radius: 4px; background: #2b2b2b; }
+  .bar i.done { background: #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .link { background: none; border: 0; padding: 12px 6px; color: var(--soft); font: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .link:hover { color: #fff; }
+  .key-code { display: block; margin-top: 26px; padding: 22px; border-radius: 13px; background: #fff; color: #000; font-family: var(--mono); font-size: clamp(1rem, 2.5vw, 1.6rem); font-weight: 500; user-select: all; overflow-wrap: anywhere; }
+  .panel .err { color: #fff; border-left: 3px solid #fff; padding-left: 14px; margin-top: 24px; }
+  @media (max-width: 760px) { .options.three { grid-template-columns: 1fr; } .row .btn { width: 100%; } }
+  @media (max-width: 480px) { .key-page-nav a:not(.btn) { display: none; } }
 </style>
 </head>
 <body class="key-page">
@@ -57,70 +52,56 @@
     <nav class="key-page-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="index.html#before">Before you install</a>
-      <a href="index.html#faq">FAQ</a>
+      <a class="btn btn-light btn-sm" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">Download</a>
     </nav>
   </div>
 </header>
 
 <main class="key-main wrap">
-  <p class="key-kicker">Refercery Code · Access key</p>
-  <h1 class="key-title" id="key-title">Get a key.</h1>
-  <p class="key-lead" id="key-lead">Refercery Code is free and ad-supported. Pick a duration, complete the checkpoint tasks on the official LootLabs page, and your key appears here the moment you land back on this page. Paste it into the app to unlock.</p>
+  <h1>Get a key.</h1>
+  <p class="key-lead">Refercery Code opens with a timed key. Keys are free. You get one by finishing ad checkpoints on LootLabs.</p>
 
-  <section class="key-result" id="key-result" aria-live="polite">
-    <div class="kr-kicker">Your access key · <span id="key-result-tier">12 hours</span></div>
-    <h2>Key ready.</h2>
-    <p>Copy this key and paste it into Refercery Code on the first screen. The timer starts when you press Activate and runs for the full duration on this device. Keys are single-use: once activated, generate a fresh one when it runs out.</p>
-    <div class="key-box">
-      <code class="key-code" id="key-code">RFC-00-00000000-0000000000000000</code>
-      <button type="button" class="btn btn-dark" id="key-copy">Copy key</button>
+  <section class="panel" id="panel" aria-live="polite">
+    <div data-step="provider">
+      <h2 tabindex="-1">Choose where to get it.</h2>
+      <div class="options">
+        <button type="button" class="option" id="pick-lootlabs"><b>LootLabs</b><span>12, 24 or 48 hours. No account needed.</span></button>
+      </div>
     </div>
-    <div class="key-copy-msg" id="key-copy-msg" role="status"></div>
-    <div class="cta-row">
-      <a class="btn btn-dark" href="https://github.com/Reqqofficeel-collab/refercery/releases/latest/download/refercery_code.exe">Download refercery_code.exe</a>
-      <a class="btn btn-line-dark" href="key.html">Get another key</a>
-    </div>
-  </section>
 
-  <section class="key-grid" id="key-tiers" aria-label="Key durations">
-    <article class="tier" data-tier="12">
-      <span class="tier-h">12 hours</span>
-      <span class="tier-s">1 checkpoint task</span>
-      <span class="tier-meta">RFC-12 · 1 task on LootLabs</span>
-      <a class="btn btn-light" data-tier-link="12" href="#" aria-disabled="true">Open LootLabs</a>
-    </article>
-    <article class="tier" data-tier="24">
-      <span class="tier-h">24 hours</span>
-      <span class="tier-s">2 checkpoint tasks</span>
-      <span class="tier-meta">RFC-24 · 2 tasks on LootLabs</span>
-      <a class="btn btn-light" data-tier-link="24" href="#" aria-disabled="true">Open LootLabs</a>
-    </article>
-    <article class="tier" data-tier="48">
-      <span class="tier-h">48 hours</span>
-      <span class="tier-s">3 checkpoint tasks</span>
-      <span class="tier-meta">RFC-48 · 3 tasks on LootLabs</span>
-      <a class="btn btn-light" data-tier-link="48" href="#" aria-disabled="true">Open LootLabs</a>
-    </article>
-  </section>
-  <p class="key-note" id="key-links-note">Links load from <code>lootlabs.json</code>. If a button says unavailable, the owner has not published that tier yet.</p>
+    <div data-step="hours" hidden>
+      <h2 tabindex="-1">How long should it last?</h2>
+      <div class="options three">
+        <button type="button" class="option" data-hours="12"><b>12 hours</b><span>1 checkpoint</span></button>
+        <button type="button" class="option" data-hours="24"><b>24 hours</b><span>2 checkpoints</span></button>
+        <button type="button" class="option" data-hours="48"><b>48 hours</b><span>3 checkpoints</span></button>
+      </div>
+      <button type="button" class="link" data-back>Back</button>
+    </div>
 
-  <section class="key-how" aria-label="How keys work">
-    <div>
-      <h3>1. Pick a duration</h3>
-      <p>12 hours costs 1 checkpoint task, 24 hours costs 2, 48 hours costs 3. Each task is a short offer or survey on the official LootLabs page that opens in a new tab.</p>
+    <div data-step="checkpoint" hidden>
+      <h2 tabindex="-1" id="cp-title">Checkpoint 1 of 1</h2>
+      <p>Finish it on LootLabs. It brings you back here when you are done.</p>
+      <div class="bar" id="cp-bar" aria-hidden="true"></div>
+      <div class="row">
+        <button type="button" class="btn btn-light" id="cp-open">Open LootLabs</button>
+        <button type="button" class="link" data-reset>Choose another length</button>
+      </div>
+      <p>The ads come from other companies. Do not enter a password or card number on them.</p>
     </div>
-    <div>
-      <h3>2. Finish the tasks</h3>
-      <p>When every task for that tier is done, LootLabs sends you back here and the key is generated on this page.</p>
+
+    <div data-step="key" hidden>
+      <h2 tabindex="-1" id="key-title">Your key</h2>
+      <code class="key-code" id="key-code"></code>
+      <div class="row">
+        <button type="button" class="btn btn-light" id="key-copy">Copy key</button>
+        <button type="button" class="link" data-reset>Get another key</button>
+      </div>
+      <p>Paste it into Refercery Code and press Activate. The time starts then. Use the key within 24 hours. It works once, on one PC.</p>
     </div>
-    <div>
-      <h3>3. Paste it into the app</h3>
-      <p>Open Refercery Code, paste the key into the access screen and press Activate. The remaining time is shown in the title bar.</p>
-    </div>
-    <div>
-      <h3>4. Run out, repeat</h3>
-      <p>When the timer hits zero the app locks again. Come back, pick a tier, get a fresh key. Owner builds skip the gate.</p>
-    </div>
+
+    <p class="err" id="err" role="alert" hidden></p>
+    <noscript><p class="err">This page needs JavaScript to get you a key.</p></noscript>
   </section>
 </main>
 

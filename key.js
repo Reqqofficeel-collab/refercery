@@ -1,103 +1,91 @@
-/* Refercery Code access keys: LootLabs tier links + client-side key minting.
-   The HMAC spec here must match core.py (create_key / verify_key). */
+/* Refercery Code: get an access key.
+   The key server counts checkpoints and issues the key. This page only shows progress. */
 (() => {
   'use strict';
-  const SECRET_HEX = 'ef19fae287b1402863de510a5852a2b2018edc5a7130c59088871315db81cee1';
-  const TIERS = { '12': { hours: 12, checkpoints: 1 }, '24': { hours: 24, checkpoints: 2 }, '48': { hours: 48, checkpoints: 3 } };
   const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const STORE = 'refercery-key-session';
+  const MESSAGES = {
+    not_configured: 'Keys are not available yet. Please check back soon.',
+    slow_down: 'You have started a lot of keys. Try again in an hour.',
+    unreachable: 'The key server did not answer. Check your connection and try again.',
+  };
+  let api = '', sid = null, timer = 0, shownDone = -1;
 
-  const hexToBytes = (hex) => new Uint8Array(hex.match(/.{1,2}/g).map((h) => parseInt(h, 16)));
-  const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const load = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
+  const save = (v) => { try { if (v) localStorage.setItem(STORE, v); else localStorage.removeItem(STORE); } catch { /* private mode */ } };
 
-  async function keyTag(hours, serial) {
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', hexToBytes(SECRET_HEX), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    const sig = await crypto.subtle.sign('HMAC', key, enc.encode('rfc-key-v1:' + hours + ':' + serial));
-    return toHex(sig).toUpperCase().slice(0, 16);
+  function fail(code) {
+    $('#err').textContent = code ? MESSAGES[code] || 'Something went wrong. Try again in a minute.' : '';
+    $('#err').hidden = !code;
   }
-
-  async function mintKey(hours) {
-    const bytes = crypto.getRandomValues(new Uint8Array(4));
-    const serial = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    const tag = await keyTag(hours, serial);
-    return 'RFC-' + hours + '-' + serial + '-' + tag;
+  function show(step, focus = true) {
+    $$('[data-step]').forEach((el) => { el.hidden = el.dataset.step !== step; });
+    if (focus) $(`[data-step="${step}"] h2`).focus();
   }
-
-  /* ---- tier links from lootlabs.json ---- */
-  async function loadLinks() {
-    let links = { '12': '', '24': '', '48': '' };
+  async function call(path, body) {
+    if (!api) return { ok: false, error: 'not_configured' };
     try {
-      const res = await fetch('lootlabs.json', { cache: 'no-store' });
-      if (res.ok) {
-        const doc = await res.json();
-        for (const t of Object.keys(links)) {
-          let v = doc && doc[t];
-          if (v && typeof v === 'object') v = v.url;
-          if (typeof v === 'string' && /^https?:\/\//i.test(v.trim())) links[t] = v.trim();
-        }
-      }
-    } catch (e) { /* keep empty */ }
-    for (const t of Object.keys(links)) {
-      const a = document.querySelector('[data-tier-link="' + t + '"]');
-      if (!a) continue;
-      if (links[t]) {
-        a.href = links[t];
-        a.setAttribute('aria-disabled', 'false');
-        a.target = '_blank';
-        a.rel = 'noopener';
-      } else {
-        a.removeAttribute('href');
-        a.setAttribute('aria-disabled', 'true');
-        a.textContent = 'Link coming soon';
-      }
-    }
-    if (!links['12'] && !links['24'] && !links['48']) {
-      const note = $('#key-links-note');
-      if (note) note.textContent = 'LootLabs links are not published yet. Check back shortly.';
-    }
-    return links;
+      const r = await fetch(api + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch { return { ok: false, error: 'unreachable' }; }
+  }
+  function reset(step = 'hours') {
+    clearTimeout(timer); sid = null; shownDone = -1; save(null); fail(''); show(step);
   }
 
-  /* ---- key landing: key.html?t=12 (LootLabs destination) ---- */
-  async function showKeyFromQuery() {
-    const params = new URLSearchParams(location.search);
-    const tier = TIERS[params.get('t')];
-    if (!tier) return;
-    const result = $('#key-result');
-    const code = $('#key-code');
-    if (!result || !code || !window.crypto || !crypto.subtle) return;
-    const key = await mintKey(tier.hours);
-    code.textContent = key;
-    $('#key-result-tier').textContent = tier.hours + ' hours · ' + tier.checkpoints + ' checkpoint' + (tier.checkpoints > 1 ? 's' : '');
-    result.classList.add('on');
-    $('#key-title').textContent = 'Key ready.';
-    $('#key-lead').textContent = 'Your ' + tier.hours + '-hour key is below. Copy it, paste it into Refercery Code, and press Activate.';
-    const grid = $('#key-tiers');
-    if (grid) grid.style.display = 'none';
-    result.scrollIntoView({ block: 'start' });
+  /* Ask the server where we are, and keep asking while a checkpoint is open. */
+  async function refresh(focus = true) {
+    clearTimeout(timer);
+    const asked = sid;
+    const s = await call('/api/status', { sid });
+    if (asked !== sid) return;
+    if (s.error === 'unknown_session') { reset('provider'); return; }
+    if (!s.ok) { fail(s.error); timer = setTimeout(refresh, 8000, false); return; }
+    fail('');
+    if (s.key) {
+      $('#key-title').textContent = `Your ${s.hours}-hour key`;
+      $('#key-code').textContent = s.key;
+      show('key', focus || shownDone >= 0);
+      return;
+    }
+    if (s.done !== shownDone) {
+      shownDone = s.done;
+      $('#cp-title').textContent = `Checkpoint ${s.done + 1} of ${s.needed}`;
+      $('#cp-bar').replaceChildren(...Array.from({ length: s.needed }, (_, i) => Object.assign(document.createElement('i'), { className: i < s.done ? 'done' : '' })));
+      show('checkpoint', focus);
+    }
+    timer = setTimeout(refresh, document.hidden ? 10000 : 3000, false);
   }
 
-  function wireCopy() {
-    const btn = $('#key-copy');
-    if (!btn) return;
-    btn.addEventListener('click', async () => {
-      const code = $('#key-code');
-      const msg = $('#key-copy-msg');
-      const text = code ? code.textContent : '';
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; }
-      catch (e) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
-        } catch (e2) { ok = false; }
-      }
-      btn.textContent = ok ? 'Copied' : 'Copy failed';
-      if (msg) msg.textContent = ok ? 'Copied to clipboard. Paste it into Refercery Code → Activate.' : 'Select the key above and press Ctrl+C.';
-      setTimeout(() => { btn.textContent = 'Copy key'; }, 1800);
-    });
-  }
+  $('#pick-lootlabs').addEventListener('click', () => { fail(''); show('hours'); });
+  $('[data-back]').addEventListener('click', () => { fail(''); show('provider'); });
+  $$('[data-reset]').forEach((b) => b.addEventListener('click', () => reset()));
+  const lengths = $$('[data-hours]');
+  lengths.forEach((b) => b.addEventListener('click', async () => {
+    fail(''); lengths.forEach((o) => { o.disabled = true; });
+    const s = await call('/api/session', { hours: Number(b.dataset.hours) });
+    lengths.forEach((o) => { o.disabled = false; });
+    if (!s.ok) { fail(s.error); return; }
+    sid = s.sid; save(sid); refresh();
+  }));
+  $('#cp-open').addEventListener('click', async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; fail('');
+    const c = await call('/api/checkpoint', { sid });
+    btn.disabled = false;
+    if (c.url) location.href = c.url;
+    else if (c.ok || c.error === 'unknown_session') refresh();
+    else fail(c.error);
+  });
+  $('#key-copy').addEventListener('click', async (e) => {
+    const btn = e.currentTarget; let ok = true;
+    try { await navigator.clipboard.writeText($('#key-code').textContent); }
+    catch { getSelection().selectAllChildren($('#key-code')); ok = document.execCommand('copy'); }
+    btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+    setTimeout(() => { btn.textContent = 'Copy key'; }, 2000);
+  });
+  // Coming back from LootLabs with the Back button restores a frozen page.
+  addEventListener('pageshow', (e) => { if (e.persisted && sid) refresh(); });
 
   /* ---- subtle cursor-reactive grid behind the page ---- */
   function startField() {
@@ -141,8 +129,11 @@
     addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(loop); });
   }
 
-  loadLinks();
-  showKeyFromQuery();
-  wireCopy();
   startField();
+  (async () => {
+    try { api = String((await (await fetch('key-config.json', { cache: 'no-store' })).json()).api || '').replace(/\/+$/, ''); } catch { /* stays empty */ }
+    sid = load();
+    if (sid) refresh(false);
+    else if (!api) fail('not_configured');
+  })();
 })();
